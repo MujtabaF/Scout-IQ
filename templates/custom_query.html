@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-secondary">Custom Tool</span>
+        <h2 class="mt-1">Custom SQL Query</h2>
+        <p class="text-muted">
+            Run any SELECT query directly against the database.
+            Only read operations are permitted — INSERT, UPDATE, DELETE and DROP are blocked.
+        </p>
+    </div>
+
+    <div class="content-section">
+        <!-- Quick query buttons -->
+        <div class="mb-3">
+            <small class="text-muted mr-2">Quick queries:</small>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM Player">All Players</button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM Scout">All Scouts</button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM Team">All Teams</button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM Contract">All Contracts</button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM Sponsor">All Sponsors</button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn"
+                data-sql="SELECT p.PlayerName, pc.Salary, t.TeamName FROM Player p JOIN Contract c ON p.PlayerID=c.PlayerID JOIN Professional_Contract pc ON c.Contract_ID=pc.Contract_ID JOIN Team t ON pc.Team_ID=t.Team_ID">
+                Salaries
+            </button>
+            <button class="btn btn-sm btn-outline-secondary mr-1 quick-btn" data-sql="SELECT * FROM AuditLog ORDER BY LogID DESC">Audit Log</button>
+        </div>
+
+        <!-- SQL editor form — same POST pattern as the demo -->
+        <form method="POST" action="">
+            <div class="form-group">
+                <label for="sql_input">SQL Query</label>
+                <textarea name="sql_input" id="sql_input" class="form-control sql-editor"
+                          rows="6" spellcheck="false"
+                          placeholder="SELECT * FROM Player WHERE Nationality = 'Argentina'">{{ sql_input or '' }}</textarea>
+                <small class="text-muted">Only SELECT queries are allowed.</small>
+            </div>
+            <button type="submit" class="btn btn-outline-info">▶ Run Query</button>
+        </form>
+    </div>
+
+    <!-- Results -->
+    {% if error %}
+        <div class="alert alert-danger mt-3">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    {% if results is not none %}
+        <div class="content-section">
+            {% if results %}
+                <p class="text-muted mb-2"><strong>{{ results|length }}</strong> row{{ 's' if results|length != 1 else '' }} returned</p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm">
+                        <thead class="thead-dark">
+                            <tr>
+                                {% for col in columns %}
+                                    <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in results %}
+                                <tr>
+                                    {% for col in columns %}
+                                        <td>{{ row[col] if row[col] is not none else '—' }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    Query executed successfully — 0 rows returned.
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <!-- Quick button JS -->
+    <script>
+        document.querySelectorAll('.quick-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.getElementById('sql_input').value = this.dataset.sql;
+            });
+        });
+    </script>
+{% endblock content %}

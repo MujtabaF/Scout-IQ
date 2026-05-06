@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-secondary">System</span>
+        <h2 class="mt-1">Audit Log</h2>
+        <p class="text-muted">Automatically populated by triggers. Every DELETE and salary UPDATE is recorded here.</p>
+    </div>
+
+    <div class="content-section">
+        {% if logs %}
+            <table class="table table-striped table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>ID</th><th>Action</th><th>Table</th><th>Record ID</th><th>Details</th><th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.LogID }}</td>
+                        <td>
+                            <span class="badge {% if log.ActionType == 'DELETE' %}badge-danger{% else %}badge-warning{% endif %}">
+                                {{ log.ActionType }}
+                            </span>
+                        </td>
+                        <td>{{ log.TableName }}</td>
+                        <td>{{ log.RecordID }}</td>
+                        <td>{{ log.Details }}</td>
+                        <td><small>{{ log.CreatedAt }}</small></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-info">
+                No audit entries yet. Perform a Delete or Salary Update to see triggers fire.
+            </div>
+        {% endif %}
+    </div>
+{% endblock content %}

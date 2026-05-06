@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-warning">Required Query #1</span>
+        <h2 class="mt-1">Join Query — Player Scouting Reports</h2>
+        <p class="text-muted">
+            Combines data from 6 tables: Player → Scouting_Evaluations → Scout →
+            Contract → Professional_Contract → Team
+        </p>
+        <div class="sql-display">
+            <strong>SQL:</strong>
+            <code>
+                SELECT p.PlayerName, se.OverallRating, s.Name AS ScoutName, t.TeamName, pc.Salary
+                FROM Player p
+                JOIN Scouting_Evaluations se ON p.PlayerID = se.PlayerID
+                JOIN Scout s ON se.Scout_ID = s.Scout_ID
+                LEFT JOIN Contract c ON p.PlayerID = c.PlayerID
+                LEFT JOIN Professional_Contract pc ON c.Contract_ID = pc.Contract_ID
+                LEFT JOIN Team t ON pc.Team_ID = t.Team_ID
+                ORDER BY se.OverallRating DESC
+            </code>
+        </div>
+    </div>
+
+    {% for e in evaluations %}
+        <article class="media content-section">
+          <div class="media-body">
+            <div class="article-metadata">
+              <span class="mr-2 font-weight-bold">{{ e.PlayerName }}</span>
+              <span class="badge badge-secondary">{{ e.Position }}</span>
+              <span class="badge badge-info">{{ e.Nationality }}</span>
+              {% if e.TeamName %}
+                <span class="badge badge-dark">{{ e.TeamName }} — {{ e.League }}</span>
+              {% endif %}
+              <small class="text-muted ml-2">Scouted by {{ e.ScoutName }} ({{ e.ScoutOrg }}) on {{ e.ReportDate }}</small>
+            </div>
+
+            <div class="row mt-2">
+              <div class="col-md-6">
+                <h5>
+                  Overall:
+                  <span class="badge {% if e.OverallRating >= 90 %}badge-success{% elif e.OverallRating >= 80 %}badge-warning{% else %}badge-danger{% endif %} badge-lg">
+                    {{ e.OverallRating }}/100
+                  </span>
+                </h5>
+                <div class="rating-row">
+                  <small>Passing: <strong>{{ e.PassingRating }}</strong></small> &nbsp;
+                  <small>Dribbling: <strong>{{ e.DribblingRating }}</strong></small> &nbsp;
+                  <small>Vision: <strong>{{ e.VisionRating }}</strong></small> &nbsp;
+                  <small>Defensive: <strong>{{ e.DefensiveRating }}</strong></small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                {% if e.Salary %}
+                  <small class="text-muted">Annual Salary: <strong class="text-success">€{{ "{:,.0f}".format(e.Salary) }}</strong></small>
+                {% endif %}
+              </div>
+            </div>
+
+            <p class="mt-2 mb-0">
+              <span class="text-success">✓ {{ e.Strengths }}</span><br>
+              <span class="text-danger">✗ {{ e.Weaknesses }}</span>
+            </p>
+          </div>
+        </article>
+    {% else %}
+        <div class="content-section text-center text-muted">
+            No evaluations found. <a href="{{ url_for('add_evaluation') }}">Add one</a>.
+        </div>
+    {% endfor %}
+{% endblock content %}

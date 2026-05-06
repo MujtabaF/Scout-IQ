@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-warning">Required Query #5</span>
+        <h2 class="mt-1">Update Operation</h2>
+        <p class="text-muted">
+            UPDATE a player profile or contract salary. Salary changes fire Trigger #2
+            (50% assertion) and Trigger #3 (audit log) automatically.
+        </p>
+    </div>
+
+    <!-- Update Player -->
+    <div class="content-section">
+        <h4>Update Player Profile</h4>
+        <div class="sql-display mb-3">
+            <code>UPDATE Player SET Position = ?, PlayingStyle = ? WHERE PlayerID = ?</code>
+        </div>
+        <form method="POST" action="">
+            <input type="hidden" name="action" value="update_player">
+            <div class="form-group">
+                <label>Select Player</label>
+                <select name="player_id" class="form-control">
+                    {% for p in players %}
+                        <option value="{{ p.PlayerID }}">{{ p.PlayerName }} — {{ p.Position }} ({{ p.PlayingStyle }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label>New Position</label>
+                    <select name="position" class="form-control">
+                        <option value="Forward">Forward</option>
+                        <option value="Midfielder">Midfielder</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Goalkeeper">Goalkeeper</option>
+                    </select>
+                </div>
+                <div class="col-md-6 form-group">
+                    <label>New Playing Style</label>
+                    <input type="text" name="playing_style" class="form-control" placeholder="e.g. Creative">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-outline-info">Update Player</button>
+        </form>
+    </div>
+
+    <!-- Update Salary -->
+    <div class="content-section">
+        <h4>Update Contract Salary</h4>
+        <div class="alert alert-warning">
+            <strong>⚡ Triggers fire on this operation:</strong><br>
+            Trigger #2 will ABORT the update if new salary is less than 50% of current salary.<br>
+            Trigger #3 will log the salary change to AuditLog automatically.
+        </div>
+        <div class="sql-display mb-3">
+            <code>UPDATE Professional_Contract SET Salary = ? WHERE Contract_ID = ?</code>
+        </div>
+        <form method="POST" action="">
+            <input type="hidden" name="action" value="update_salary">
+            <div class="form-group">
+                <label>Select Contract</label>
+                <select name="contract_id" class="form-control">
+                    {% for c in contracts %}
+                        <option value="{{ c.Contract_ID }}">
+                            {{ c.PlayerName }} — {{ c.TeamName }} (Current: €{{ "{:,.0f}".format(c.Salary) }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>New Annual Salary (€)</label>
+                <input type="number" name="new_salary" class="form-control" min="0" placeholder="e.g. 2000000">
+            </div>
+            <button type="submit" class="btn btn-outline-warning">Update Salary</button>
+        </form>
+    </div>
+{% endblock content %}

@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-warning">Required Query #6</span>
+        <h2 class="mt-1">Delete with Cascade</h2>
+        <p class="text-muted">
+            Deleting a Player cascades automatically through all child tables.
+            Trigger #1 (trg_audit_player_delete) logs the deletion before the cascade fires.
+        </p>
+        <div class="sql-display">
+            <code>DELETE FROM Player WHERE PlayerID = ?
+-- CASCADE removes: Performance, Scouting_Evaluations,
+--                  Contract → Professional_Contract, Endorsement_Deal</code>
+        </div>
+    </div>
+
+    <!-- Cascade chain diagram -->
+    <div class="content-section">
+        <h5>Cascade Chain:</h5>
+        <div class="cascade-chain">
+            <span class="cascade-node cascade-root">Player</span>
+            <span class="cascade-arrow">→</span>
+            <span class="cascade-node">Performance</span>
+            <span class="cascade-arrow">→</span>
+            <span class="cascade-node">Scouting_Evaluations</span>
+            <span class="cascade-arrow">→</span>
+            <span class="cascade-node">Contract</span>
+            <span class="cascade-arrow">→</span>
+            <span class="cascade-node">Professional_Contract</span>
+            <br>
+            <span style="margin-left:340px" class="cascade-arrow">↘</span>
+            <span class="cascade-node">Endorsement_Deal</span>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <!-- Step 1: Select player and preview -->
+        <form method="POST" action="">
+            <div class="form-row align-items-end">
+                <div class="col-md-8 form-group">
+                    <label>Select Player to Delete</label>
+                    <select name="player_id" class="form-control" id="playerSelect">
+                        {% for p in players %}
+                            <option value="{{ p.PlayerID }}"
+                                {% if selected_player and selected_player.PlayerID == p.PlayerID %}selected{% endif %}>
+                                {{ p.PlayerName }} ({{ p.Position }}, {{ p.Nationality }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 form-group">
+                    <button type="submit" name="action" value="preview" class="btn btn-outline-secondary btn-block">
+                        Preview Impact
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Step 2: Show preview -->
+        {% if preview and selected_player %}
+            <div class="alert alert-danger mt-3">
+                <h5>⚠ Impact Preview for <strong>{{ selected_player.PlayerName }}</strong></h5>
+                <p>Deleting this player will remove:</p>
+                <div class="row text-center">
+                    <div class="col"><div class="preview-count">{{ preview.performances }}</div><small>Performance Rows</small></div>
+                    <div class="col"><div class="preview-count">{{ preview.evaluations }}</div><small>Evaluations</small></div>
+                    <div class="col"><div class="preview-count">{{ preview.contracts }}</div><small>Contracts</small></div>
+                    <div class="col"><div class="preview-count">{{ preview.professional_contracts }}</div><small>Pro Contracts</small></div>
+                    <div class="col"><div class="preview-count">{{ preview.endorsement_deals }}</div><small>Endorsements</small></div>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirm delete -->
+            <form method="POST" action="">
+                <input type="hidden" name="player_id" value="{{ selected_player.PlayerID }}">
+                <button type="submit" name="action" value="confirm_delete" class="btn btn-danger btn-block">
+                    ⊗ Confirm — Delete {{ selected_player.PlayerName }} and all cascaded records
+                </button>
+            </form>
+        {% endif %}
+    </div>
+{% endblock content %}

@@ -1,0 +1,177 @@
+/* ScoutIQ — main.css
+   Extends the demo's main.css with ScoutIQ-specific styles */
+
+body {
+  background: #f0f2f5;
+  color: #333333;
+  margin-top: 5rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #444444;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────────────────── */
+.bg-steel {
+  background-color: #1a2535;
+}
+
+.site-header .navbar-nav .nav-link {
+  color: #a8b9cc;
+  font-size: .88rem;
+}
+.site-header .navbar-nav .nav-link:hover {
+  color: #ffffff;
+}
+.site-header .navbar-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #f0b429 !important;
+}
+
+/* ── Content Sections ──────────────────────────────────────────────────────── */
+.content-section {
+  background: #ffffff;
+  padding: 16px 20px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* ── Query Header ──────────────────────────────────────────────────────────── */
+.query-header {
+  background: #1a2535;
+  color: #e8edf2;
+  padding: 18px 22px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.query-header h2 { color: #f0b429; margin-bottom: 6px; }
+.query-header .text-muted { color: #8fa3ba !important; }
+
+/* ── SQL Display ───────────────────────────────────────────────────────────── */
+.sql-display {
+  background: #0d1525;
+  border: 1px solid #1e3048;
+  border-left: 3px solid #f0b429;
+  border-radius: 5px;
+  padding: 10px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: .78rem;
+  color: #7da0c4;
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+.sql-display strong { color: #f0b429; }
+.sql-display code {
+  color: #7da0c4;
+  background: none;
+  font-size: .78rem;
+}
+
+/* ── Stat Cards ────────────────────────────────────────────────────────────── */
+.stat-card {
+  text-align: center;
+  border-top: 4px solid #f0b429;
+}
+.stat-card-success { border-top-color: #28a745; }
+.stat-card-danger  { border-top-color: #dc3545; }
+.stat-card-gold    { border-top-color: #f0b429; }
+
+.stat-label {
+  font-size: .7rem;
+  letter-spacing: .1em;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1a2535;
+  line-height: 1;
+}
+.stat-value small { font-size: .9rem; color: #888; }
+
+/* ── Article / Evaluation Card ─────────────────────────────────────────────── */
+.article-metadata {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e3e3e3;
+}
+.rating-row { margin-top: 4px; }
+
+/* ── Cascade Chain ─────────────────────────────────────────────────────────── */
+.cascade-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+}
+.cascade-node {
+  background: #e8edf2;
+  border: 1px solid #b8c9d8;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #1a2535;
+}
+.cascade-root {
+  background: #fdecea;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+.cascade-arrow {
+  color: #888;
+  font-size: 1rem;
+}
+
+/* ── Preview Count ─────────────────────────────────────────────────────────── */
+.preview-count {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #dc3545;
+}
+
+/* ── Trigger Cards ─────────────────────────────────────────────────────────── */
+.trigger-card {
+  border-left: 4px solid #17a2b8;
+}
+.trigger-assertion { border-left-color: #f0b429; }
+.trigger-audit     { border-left-color: #6c757d; }
+.trigger-delete    { border-left-color: #dc3545; }
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────── */
+.sidebar-heading {
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────────── */
+.table thead.thead-dark th {
+  background-color: #1a2535;
+}
+
+/* ── Custom SQL Editor ─────────────────────────────────────────────────────── */
+.sql-editor {
+  font-family: 'Courier New', monospace;
+  font-size: .85rem;
+  background: #0d1525;
+  color: #7da0c4;
+  border: 1px solid #1e3048;
+  border-radius: 5px;
+  resize: vertical;
+}
+.sql-editor::placeholder { color: #2a3f58; }
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cascade-chain { flex-direction: column; align-items: flex-start; }
+  .query-header  { padding: 14px 16px; }
+}

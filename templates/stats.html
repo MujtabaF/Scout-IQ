@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-warning">Required Query #3</span>
+        <h2 class="mt-1">Aggregation Query</h2>
+        <p class="text-muted">
+            System-wide statistics using COUNT, AVG, MIN, MAX and SUM — single row returned
+            with headline numbers across all tables.
+        </p>
+        <div class="sql-display">
+            <strong>SQL:</strong>
+            <code>
+                SELECT COUNT(*) AS TotalPlayers, AVG(OverallRating) AS AvgOverall,
+                MAX(OverallRating) AS MaxOverall, MIN(OverallRating) AS MinOverall,
+                SUM(TotalValue)/1000000 AS TotalContractValueM FROM ...
+            </code>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">TOTAL PLAYERS</h6>
+                <h2 class="stat-value">{{ stats.TotalPlayers }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">TOTAL SCOUTS</h6>
+                <h2 class="stat-value">{{ stats.TotalScouts }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">SCOUTING REPORTS</h6>
+                <h2 class="stat-value">{{ stats.TotalReports }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="content-section stat-card stat-card-success">
+                <h6 class="stat-label">AVG OVERALL RATING</h6>
+                <h2 class="stat-value">{{ stats.AvgOverallRating }}<small>/100</small></h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="content-section stat-card stat-card-success">
+                <h6 class="stat-label">MAX OVERALL RATING</h6>
+                <h2 class="stat-value text-success">{{ stats.MaxOverallRating }}<small>/100</small></h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="content-section stat-card stat-card-danger">
+                <h6 class="stat-label">MIN OVERALL RATING</h6>
+                <h2 class="stat-value text-danger">{{ stats.MinOverallRating }}<small>/100</small></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">TOTAL CONTRACTS</h6>
+                <h2 class="stat-value">{{ stats.TotalContracts }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="content-section stat-card stat-card-gold">
+                <h6 class="stat-label">TOTAL CONTRACT VALUE</h6>
+                <h2 class="stat-value">€{{ stats.TotalContractValueM }}M</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">AVG CONTRACT VALUE</h6>
+                <h2 class="stat-value">€{{ stats.AvgContractValueM }}M</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="content-section stat-card">
+                <h6 class="stat-label">TOP SCOUT EXPERIENCE</h6>
+                <h2 class="stat-value">{{ stats.MaxScoutExperience }}<small> yrs</small></h2>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

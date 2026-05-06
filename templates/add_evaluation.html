@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="content-section">
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <fieldset class="form-group">
+                <legend class="border-bottom mb-4">Submit Scouting Evaluation</legend>
+
+                <div class="form-group">
+                    {{ form.player_name.label(class="form-control-label") }}
+                    {% if form.player_name.errors %}
+                        {{ form.player_name(class="form-control form-control-lg is-invalid") }}
+                        <div class="invalid-feedback">
+                            {% for error in form.player_name.errors %}<span>{{ error }}</span>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.player_name(class="form-control form-control-lg") }}
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.scout_name.label(class="form-control-label") }}
+                    {{ form.scout_name(class="form-control form-control-lg") }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.report_date.label(class="form-control-label") }}
+                    {{ form.report_date(class="form-control form-control-lg") }}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        {{ form.overall_rating.label(class="form-control-label") }}
+                        {{ form.overall_rating(class="form-control", placeholder="0-100") }}
+                    </div>
+                    <div class="col-md-6 form-group">
+                        {{ form.passing_rating.label(class="form-control-label") }}
+                        {{ form.passing_rating(class="form-control", placeholder="0-100") }}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 form-group">
+                        {{ form.dribbling_rating.label(class="form-control-label") }}
+                        {{ form.dribbling_rating(class="form-control", placeholder="0-100") }}
+                    </div>
+                    <div class="col-md-4 form-group">
+                        {{ form.vision_rating.label(class="form-control-label") }}
+                        {{ form.vision_rating(class="form-control", placeholder="0-100") }}
+                    </div>
+                    <div class="col-md-4 form-group">
+                        {{ form.defensive_rating.label(class="form-control-label") }}
+                        {{ form.defensive_rating(class="form-control", placeholder="0-100") }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form.strengths.label(class="form-control-label") }}
+                    {{ form.strengths(class="form-control", rows=3) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.weaknesses.label(class="form-control-label") }}
+                    {{ form.weaknesses(class="form-control", rows=3) }}
+                </div>
+            </fieldset>
+            <div class="form-group">
+                {{ form.submit(class="btn btn-outline-info") }}
+            </div>
+        </form>
+    </div>
+{% endblock content %}

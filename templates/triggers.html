@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="query-header mb-3">
+        <span class="badge badge-secondary">System</span>
+        <h2 class="mt-1">SQL Triggers</h2>
+        <p class="text-muted">
+            Three triggers are defined in the database. Trigger #2 acts as a SQL ASSERTION
+            using RAISE(ABORT) to enforce a business rule at the database level.
+        </p>
+    </div>
+
+    {% for t in triggers %}
+    <div class="content-section trigger-card {% if 'assert' in t.name %}trigger-assertion{% elif 'salary' in t.name %}trigger-audit{% else %}trigger-delete{% endif %}">
+        <h5>{{ t.name }}</h5>
+        <p class="text-muted mb-2">Table: <strong>{{ t.tbl_name }}</strong></p>
+        {% if 'audit_player_delete' in t.name %}
+            <p>Fires BEFORE DELETE on Player. Captures player details into AuditLog before ON DELETE CASCADE removes all child rows.</p>
+        {% elif 'assert_salary' in t.name %}
+            <p>SQL ASSERTION equivalent: blocks salary cuts &gt; 50% in a single UPDATE. Uses RAISE(ABORT) to roll back the transaction.</p>
+        {% elif 'audit_salary' in t.name %}
+            <p>Fires AFTER UPDATE OF Salary. Records old and new salary values in AuditLog for a full audit trail.</p>
+        {% endif %}
+        <pre class="sql-display">{{ t.sql }}</pre>
+    </div>
+    {% endfor %}
+{% endblock content %}
